@@ -2,187 +2,198 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Политехнический музей</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Главный экран -->
-    <div class="screen" id="mainScreen">
-        <header class="header">
-            <div class="logo-animation">🏛</div>
-            <h1 class="title-gradient">Политехнический музей</h1>
-            <p class="subtitle">Великие ученые СССР</p>
-        </header>
+    <div class="container" id="mainScreen">
+        <div class="hero-section">
+            <div class="museum-logo">🏛️</div>
+            <h1 class="museum-title">Политехнический<br>музей</h1>
+            <p class="museum-subtitle">Москва • Основан в 1872 году</p>
+        </div>
 
-        <div class="menu-grid">
-            <div class="menu-card" data-screen="scientistsScreen">
-                <div class="card-icon">👨‍🔬</div>
-                <h3>Ученые СССР</h3>
-                <p>База данных выдающихся деятелей</p>
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <div class="info-text">
+                    <strong>Новая площадь, 3/4</strong>
+                    <span>Москва, 101000</span>
+                </div>
             </div>
 
-            <div class="menu-card" data-screen="formScreen">
-                <div class="card-icon">📝</div>
-                <h3>Добавить ученого</h3>
-                <p>Заполните анкету</p>
+            <div class="info-card">
+                <div class="info-icon">🕐</div>
+                <div class="info-text">
+                    <strong>Вт-Вс: 10:00-20:00</strong>
+                    <span>Пн: выходной</span>
+                </div>
             </div>
 
-            <div class="menu-card" data-screen="exhibitionsScreen">
-                <div class="card-icon">🎨</div>
-                <h3>Выставки</h3>
-                <p>Актуальные экспозиции</p>
+            <div class="info-card">
+                <div class="info-icon">🎫</div>
+                <div class="info-text">
+                    <strong>От 500 ₽</strong>
+                    <span>Льготные билеты</span>
+                </div>
             </div>
+        </div>
 
-            <div class="menu-card" id="adminBtn">
-                <div class="card-icon">🔐</div>
-                <h3>Админ-панель</h3>
-                <p>Для сотрудников музея</p>
-            </div>
+        <div class="action-buttons">
+            <button class="primary-btn" onclick="showBookingForm()">
+                <span>📝 Записаться на экскурсию</span>
+                <div class="btn-glow"></div>
+            </button>
+
+            <button class="secondary-btn" onclick="showExhibitions()">
+                <span>🎨 Актуальные выставки</span>
+            </button>
+
+            <button class="secondary-btn" onclick="showFeedbackForm()">
+                <span>💬 Оставить отзыв</span>
+            </button>
         </div>
     </div>
 
-    <!-- Экран формы ученого -->
-    <div class="screen hidden" id="formScreen">
-        <button class="back-btn" onclick="showScreen('mainScreen')">← Назад</button>
-        <h2>📝 Анкета ученого СССР</h2>
-        
-        <form id="scientistForm" class="form-container">
-            <div class="form-group">
-                <label>ФИО *</label>
-                <input type="text" id="fullName" required placeholder="Королёв Сергей Павлович">
+    <!-- Форма записи -->
+    <div class="container hidden" id="bookingScreen">
+        <div class="form-header">
+            <button class="back-icon" onclick="backToMain()">←</button>
+            <h2>Запись на экскурсию</h2>
+        </div>
+
+        <form id="bookingForm" class="modern-form">
+            <div class="form-field">
+                <label>👤 Ваше имя</label>
+                <input type="text" id="name" required placeholder="Иван Иванов">
+            </div>
+
+            <div class="form-field">
+                <label>📧 Email</label>
+                <input type="email" id="email" required placeholder="example@mail.ru">
+            </div>
+
+            <div class="form-field">
+                <label>📱 Телефон</label>
+                <input type="tel" id="phone" required placeholder="+7 (900) 123-45-67">
             </div>
 
             <div class="form-row">
-                <div class="form-group">
-                    <label>Год рождения *</label>
-                    <input type="number" id="birthYear" required placeholder="1907" min="1850" max="1991">
+                <div class="form-field">
+                    <label>📅 Дата</label>
+                    <input type="date" id="date" required>
                 </div>
-                <div class="form-group">
-                    <label>Год смерти</label>
-                    <input type="number" id="deathYear" placeholder="1966" min="1850" max="2024">
+                <div class="form-field">
+                    <label>🕐 Время</label>
+                    <select id="time" required>
+                        <option value="">Выберите</option>
+                        <option value="10:00">10:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="18:00">18:00</option>
+                    </select>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label>Профессия/Специализация *</label>
-                <input type="text" id="profession" required placeholder="Конструктор ракетно-космической техники">
+            <div class="form-field">
+                <label>👥 Количество человек</label>
+                <input type="number" id="guests" required min="1" max="20" value="1">
             </div>
 
-            <div class="form-group">
-                <label>Основные достижения *</label>
-                <textarea id="achievements" required rows="4" placeholder="Создатель советской ракетно-космической техники..."></textarea>
-            </div>
-
-            <div class="form-group">
-                <label>Краткая биография</label>
-                <textarea id="biography" rows="6" placeholder="Краткое описание жизни и карьеры..."></textarea>
-            </div>
-
-            <div class="form-group">
-                <label>Ссылка на фото (необязательно)</label>
-                <input type="url" id="photoUrl" placeholder="https://example.com/photo.jpg">
+            <div class="form-field">
+                <label>🎯 Тип экскурсии</label>
+                <select id="tourType" required>
+                    <option value="">Выберите тип</option>
+                    <option value="Обзорная">Обзорная экскурсия</option>
+                    <option value="Тематическая">Тематическая</option>
+                    <option value="Для детей">Для детей</option>
+                    <option value="Индивидуальная">Индивидуальная</option>
+                </select>
             </div>
 
             <button type="submit" class="submit-btn">
                 <span>Отправить заявку</span>
-                <div class="btn-shine"></div>
+                <div class="btn-ripple"></div>
             </button>
         </form>
     </div>
 
-    <!-- Экран ученых -->
-    <div class="screen hidden" id="scientistsScreen">
-        <button class="back-btn" onclick="showScreen('mainScreen')">← Назад</button>
-        <h2>👨‍🔬 Великие ученые СССР</h2>
-        <div class="scientists-grid">
-            <div class="scientist-card">
-                <div class="scientist-avatar">🚀</div>
-                <h3>С.П. Королёв</h3>
-                <p>Конструктор космических кораблей</p>
-                <span class="year">1907-1966</span>
-            </div>
-            <div class="scientist-card">
-                <div class="scientist-avatar">⚛️</div>
-                <h3>И.В. Курчатов</h3>
-                <p>Физик-ядерщик</p>
-                <span class="year">1903-1960</span>
-            </div>
-            <div class="scientist-card">
-                <div class="scientist-avatar">🔬</div>
-                <h3>Д.И. Менделеев</h3>
-                <p>Химик</p>
-                <span class="year">1834-1907</span>
-            </div>
+    <!-- Выставки -->
+    <div class="container hidden" id="exhibitionsScreen">
+        <div class="form-header">
+            <button class="back-icon" onclick="backToMain()">←</button>
+            <h2>Актуальные выставки</h2>
         </div>
-    </div>
 
-    <!-- Экран выставок -->
-    <div class="screen hidden" id="exhibitionsScreen">
-        <button class="back-btn" onclick="showScreen('mainScreen')">← Назад</button>
-        <h2>🎨 Выставки</h2>
         <div class="exhibitions-list">
-            <div class="exhibition-item">
-                <h3>Космическая эра</h3>
-                <p>История освоения космоса</p>
-                <span class="badge">Открыта</span>
+            <div class="exhibition-card">
+                <div class="exhibition-image">🚀</div>
+                <div class="exhibition-content">
+                    <h3>Россия делает сама</h3>
+                    <p>История российских изобретений и технологий</p>
+                    <span class="exhibition-status active">Открыта</span>
+                </div>
             </div>
-            <div class="exhibition-item">
-                <h3>Атомный проект</h3>
-                <p>Создание ядерного щита</p>
-                <span class="badge">Открыта</span>
+
+            <div class="exhibition-card">
+                <div class="exhibition-image">⚛️</div>
+                <div class="exhibition-content">
+                    <h3>Атомный проект</h3>
+                    <p>Создание ядерного щита страны</p>
+                    <span class="exhibition-status active">Открыта</span>
+                </div>
+            </div>
+
+            <div class="exhibition-card">
+                <div class="exhibition-image">🔬</div>
+                <div class="exhibition-content">
+                    <h3>Научные открытия XX века</h3>
+                    <p>Великие достижения науки</p>
+                    <span class="exhibition-status">Скоро</span>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Экран входа админа -->
-    <div class="screen hidden" id="adminLoginScreen">
-        <button class="back-btn" onclick="showScreen('mainScreen')">← Назад</button>
-        <h2>🔐 Вход для администратора</h2>
-        
-        <form id="adminLoginForm" class="form-container admin-form">
-            <div class="form-group">
-                <label>Логин</label>
-                <input type="text" id="adminLogin" required placeholder="admin">
+    <!-- Форма отзыва -->
+    <div class="container hidden" id="feedbackScreen">
+        <div class="form-header">
+            <button class="back-icon" onclick="backToMain()">←</button>
+            <h2>Ваш отзыв</h2>
+        </div>
+
+        <form id="feedbackForm" class="modern-form">
+            <div class="form-field">
+                <label>👤 Ваше имя</label>
+                <input type="text" id="feedbackName" required placeholder="Как вас зовут?">
             </div>
-            <div class="form-group">
-                <label>Пароль</label>
-                <input type="password" id="adminPassword" required placeholder="••••••••">
+
+            <div class="form-field">
+                <label>⭐ Оценка</label>
+                <div class="rating-stars" id="ratingStars">
+                    <span class="star" data-rating="1">★</span>
+                    <span class="star" data-rating="2">★</span>
+                    <span class="star" data-rating="3">★</span>
+                    <span class="star" data-rating="4">★</span>
+                    <span class="star" data-rating="5">★</span>
+                </div>
+                <input type="hidden" id="rating" value="5" required>
             </div>
-            <button type="submit" class="submit-btn admin-btn">
-                <span>Войти</span>
+
+            <div class="form-field">
+                <label>💭 Ваш отзыв</label>
+                <textarea id="feedbackMessage" required rows="5" placeholder="Расскажите о вашем впечатлении..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <span>Отправить отзыв</span>
+                <div class="btn-ripple"></div>
             </button>
         </form>
-        <p class="hint">💡 Дефолтный логин: admin, пароль: polytech2025</p>
-    </div>
-
-    <!-- Админ-панель -->
-    <div class="screen hidden" id="adminScreen">
-        <div class="admin-header">
-            <h2>⚙️ Администрирование</h2>
-            <button class="logout-btn" onclick="adminLogout()">Выйти</button>
-        </div>
-        
-        <div class="admin-menu">
-            <div class="admin-card" onclick="showScreen('formsReviewScreen')">
-                <div class="card-icon">📋</div>
-                <h3>Заявки на модерацию</h3>
-                <p class="pending-count" id="pendingCount">0 новых</p>
-            </div>
-            <div class="admin-card">
-                <div class="card-icon">📊</div>
-                <h3>Статистика</h3>
-                <p>Всего анкет: <span id="totalForms">0</span></p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Экран модерации заявок -->
-    <div class="screen hidden" id="formsReviewScreen">
-        <button class="back-btn" onclick="showScreen('adminScreen')">← Назад</button>
-        <h2>📋 Заявки на проверку</h2>
-        <div id="formsList" class="forms-list"></div>
     </div>
 
     <script src="script.js"></script>
