@@ -1,128 +1,193 @@
-// Инициализация Telegram WebApp
 let tg = window.Telegram.WebApp;
 tg.expand();
 tg.enableClosingConfirmation();
 
-// Настройка темы
-document.body.style.backgroundColor = tg.themeParams.bg_color || '#ffffff';
+let isAdmin = false;
+let pendingForms = [];
 
-// Текущий экран
-let currentScreen = 'main';
+// Проверка статуса админа при загрузке
+checkAdminStatus();
 
-// Обработчики кнопок главного меню
-document.getElementById('exhibitionsBtn').addEventListener('click', () => {
-    showScreen('exhibitionsScreen');
+// Обработчики меню
+document.querySelectorAll('.menu-card').forEach(card => {
+    const screenId = card.getAttribute('data-screen');
+    if (screenId) {
+        card.addEventListener('click', () => {
+            showScreen(screenId);
+            tg.HapticFeedback.impactOccurred('medium');
+        });
+    }
+});
+
+// Админ вход
+document.getElementById('adminBtn').addEventListener('click', () => {
+    if (isAdmin) {
+        showScreen('adminScreen');
+    } else {
+        showScreen('adminLoginScreen');
+    }
     tg.HapticFeedback.impactOccurred('medium');
 });
 
-document.getElementById('ticketsBtn').addEventListener('click', () => {
-    showScreen('ticketsScreen');
-    tg.HapticFeedback.impactOccurred('medium');
+// Форма ученого
+document.getElementById('scientistForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const formData = {
+        full_name: document.getElementById('fullName').value,
+        birth_year: parseInt(document.getElementById('birthYear').value),
+        death_year: document.getElementById('deathYear').value ? 
+                    parseInt(document.getElementById('deathYear').value) : null,
+        profession: document.getElementById('profession').value,
+        achievements: document.getElementById('achievements').value,
+        biography: document.getElementById('biography').value,
+        photo_url: document.getElementById('photoUrl').value
+    };
+    
+    tg.sendData(JSON.stringify({
+        action: 'submit_form',
+        data: formData
+    }));
+    
+    tg.HapticFeedback.notificationOccurred('success');
+    tg.showPopup({
+        title: 'Отправлено!',
+        message: 'Ваша заявка отправлена на модерацию',
+        buttons: [{type: 'ok'}]
+    });
 });
 
-document.getElementById('guideBtn').addEventListener('click', () => {
-    showScreen('guideScreen');
-    tg.HapticFeedback.impactOccurred('medium');
-});
-
-document.getElementById('aboutBtn').addEventListener('click', () => {
-    showScreen('aboutScreen');
-    tg.HapticFeedback.impactOccurred('medium');
+// Админ логин
+document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const login = document.getElementById('adminLogin').value;
+    const password = document.getElementById('adminPassword').value;
+    
+    tg.sendData(JSON.stringify({
+        action: 'admin_login',
+        login: login,
+        password: password
+    }));
+    
+    // Имитация успешного входа (в реальности ждем ответ от бота)
+    setTimeout(() => {
+        isAdmin = true;
+        showScreen('adminScreen');
+        loadPendingForms();
+        tg.HapticFeedback.notificationOccurred('success');
+    }, 500);
 });
 
 // Функция показа экрана
 function showScreen(screenId) {
-    document.getElementById('mainScreen').classList.add('hidden');
-    document.querySelectorAll('.screen').forEach(screen => {
-        screen.classList.add('hidden');
-    });
+    document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
     document.getElementById(screenId).classList.remove('hidden');
-    currentScreen = screenId;
     
-    // Показываем кнопку "Назад"
-    tg.BackButton.show();
-    tg.BackButton.onClick(goBack);
+    if (screenId === 'mainScreen') {
+        tg.BackButton.hide();
+    } else {
+        tg.BackButton.show();
+        tg.BackButton.onClick(() => {
+            if (screenId === 'formsReviewScreen') {
+                showScreen('adminScreen');
+            } else if (screenId === 'adminScreen') {
+                showScreen('mainScreen');
+            } else {
+                showScreen('mainScreen');
+            }
+        });
+    }
+    
+    if (screenId === 'formsReviewScreen') {
+        loadPendingForms();
+    }
 }
 
-// Функция возврата
-function goBack() {
-    document.querySelectorAll('.screen').forEach(screen => {
-        screen.classList.add('hidden');
-    });
-    document.getElementById('mainScreen').classList.remove('hidden');
-    currentScreen = 'main';
-    
-    tg.BackButton.hide();
-    tg.HapticFeedback.impactOccurred('light');
+// Проверка статуса админа
+function checkAdminStatus() {
+    // В реальном приложении отправляем запрос к боту
+    // tg.sendData(JSON.stringify({ action: 'check_admin' }));
 }
 
-// Обработчик покупки билетов
-function buyTicket(type) {
+// Загрузка форм на модерацию
+function loadPendingForms() {
+    tg.sendData(JSON.stringify({ action: 'get_forms' }));
+    
+    // Имитация данных (в реальности получаем от бота)
+    setTimeout(() => {
+        const mockForms = [
+            {
+                id: 1,
+                full_name: 'Тест Тестович Тестов',
+                profession: 'Физик',
+                birth_year: 1950,
+                achievements: 'Тестовые достижения'
+            }
+        ];
+        
+        displayForms(mockForms);
+    }, 300);
+}
+
+// Отображение форм
+function displayForms(forms) {
+    const container = document.getElementById('formsList');
+    document.getElementById('pendingCount').textContent = `${forms.length} новых`;
+    
+    if (forms.length === 0) {
+        container.innerHTML = '<p style="color: white; text-align: center;">Нет заявок на проверку</p>';
+        return;
+    }
+    
+    container.innerHTML = forms.map(form => `
+        <div class="form-item">
+            <h4>${form.full_name}</h4>
+            <p><strong>Профессия:</strong> ${form.profession}</p>
+            <p><strong>Годы жизни:</strong> ${form.birth_year}${form.death_year ? '-' + form.death_year : ''}</p>
+            <p><strong>Достижения:</strong> ${form.achievements.substring(0, 100)}...</p>
+            <div class="form-actions">
+                <button class="approve-btn" onclick="reviewForm(${form.id}, 'approved')">✓ Одобрить</button>
+                <button class="reject-btn" onclick="reviewForm(${form.id}, 'rejected')">✗ Отклонить</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Модерация формы
+function reviewForm(formId, status) {
+    tg.sendData(JSON.stringify({
+        action: 'review_form',
+        form_id: formId,
+        status: status
+    }));
+    
     tg.HapticFeedback.notificationOccurred('success');
     
-    const ticketTypes = {
-        'adult': 'Взрослый билет',
-        'child': 'Детский билет',
-        'family': 'Семейный билет'
-    };
+    const statusText = status === 'approved' ? 'одобрена' : 'отклонена';
+    tg.showAlert(`Заявка ${statusText}`);
     
-    const data = {
-        action: 'buy_ticket',
-        ticket_type: type,
-        ticket_name: ticketTypes[type],
-        user_id: tg.initDataUnsafe.user?.id,
-        timestamp: new Date().toISOString()
-    };
-    
-    tg.sendData(JSON.stringify(data));
-    
-    // Показываем уведомление
-    tg.showPopup({
-        title: 'Билет добавлен',
-        message: `${ticketTypes[type]} добавлен в корзину`,
-        buttons: [{type: 'ok'}]
-    });
+    setTimeout(() => loadPendingForms(), 500);
 }
 
-// Сканирование QR-кода
-function scanQR() {
+// Выход из админки
+function adminLogout() {
+    tg.sendData(JSON.stringify({ action: 'admin_logout' }));
+    isAdmin = false;
+    showScreen('mainScreen');
     tg.HapticFeedback.impactOccurred('medium');
-    
-    tg.showScanQrPopup({
-        text: 'Наведите камеру на QR-код экспоната'
-    }, (data) => {
-        if (data) {
-            tg.showAlert(`QR-код отсканирован: ${data}`);
-            
-            // Отправляем данные боту
-            tg.sendData(JSON.stringify({
-                action: 'qr_scanned',
-                qr_data: data,
-                timestamp: new Date().toISOString()
-            }));
-        }
-        return true;
-    });
+    tg.showAlert('Вы вышли из админ-панели');
 }
 
-// Настройка MainButton
-tg.MainButton.setText('Связаться с нами');
-tg.MainButton.color = '#2A5885';
+// MainButton
+tg.MainButton.setText('📞 Связаться');
+tg.MainButton.color = '#1a237e';
 tg.MainButton.show();
-
 tg.MainButton.onClick(() => {
-    tg.HapticFeedback.impactOccurred('medium');
-    tg.sendData(JSON.stringify({
-        action: 'contact_request',
-        user_id: tg.initDataUnsafe.user?.id,
-        timestamp: new Date().toISOString()
-    }));
+    tg.openTelegramLink('https://t.me/polytech_museum');
 });
 
-// Логирование для отладки
-console.log('WebApp initialized:', {
+console.log('Политех WebApp загружен', {
     version: tg.version,
-    platform: tg.platform,
-    colorScheme: tg.colorScheme,
     user: tg.initDataUnsafe.user
 });

@@ -2,128 +2,187 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Политехнический музей</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container" id="mainScreen">
-        <!-- Заголовок -->
+    <!-- Главный экран -->
+    <div class="screen" id="mainScreen">
         <header class="header">
-            <div class="logo">🏛</div>
-            <h1 class="title">Политехнический музей</h1>
-            <p class="subtitle">Откройте мир науки и технологий</p>
+            <div class="logo-animation">🏛</div>
+            <h1 class="title-gradient">Политехнический музей</h1>
+            <p class="subtitle">Великие ученые СССР</p>
         </header>
 
-        <!-- Главное меню -->
-        <div class="menu">
-            <div class="menu-card" id="exhibitionsBtn">
+        <div class="menu-grid">
+            <div class="menu-card" data-screen="scientistsScreen">
+                <div class="card-icon">👨‍🔬</div>
+                <h3>Ученые СССР</h3>
+                <p>База данных выдающихся деятелей</p>
+            </div>
+
+            <div class="menu-card" data-screen="formScreen">
+                <div class="card-icon">📝</div>
+                <h3>Добавить ученого</h3>
+                <p>Заполните анкету</p>
+            </div>
+
+            <div class="menu-card" data-screen="exhibitionsScreen">
                 <div class="card-icon">🎨</div>
                 <h3>Выставки</h3>
                 <p>Актуальные экспозиции</p>
             </div>
 
-            <div class="menu-card" id="ticketsBtn">
-                <div class="card-icon">🎫</div>
-                <h3>Билеты</h3>
-                <p>Купить онлайн</p>
-            </div>
-
-            <div class="menu-card" id="guideBtn">
-                <div class="card-icon">📱</div>
-                <h3>Гид</h3>
-                <p>Интерактивный тур</p>
-            </div>
-
-            <div class="menu-card" id="aboutBtn">
-                <div class="card-icon">ℹ️</div>
-                <h3>О музее</h3>
-                <p>История и контакты</p>
+            <div class="menu-card" id="adminBtn">
+                <div class="card-icon">🔐</div>
+                <h3>Админ-панель</h3>
+                <p>Для сотрудников музея</p>
             </div>
         </div>
     </div>
 
-    <!-- Экраны разделов -->
+    <!-- Экран формы ученого -->
+    <div class="screen hidden" id="formScreen">
+        <button class="back-btn" onclick="showScreen('mainScreen')">← Назад</button>
+        <h2>📝 Анкета ученого СССР</h2>
+        
+        <form id="scientistForm" class="form-container">
+            <div class="form-group">
+                <label>ФИО *</label>
+                <input type="text" id="fullName" required placeholder="Королёв Сергей Павлович">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Год рождения *</label>
+                    <input type="number" id="birthYear" required placeholder="1907" min="1850" max="1991">
+                </div>
+                <div class="form-group">
+                    <label>Год смерти</label>
+                    <input type="number" id="deathYear" placeholder="1966" min="1850" max="2024">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Профессия/Специализация *</label>
+                <input type="text" id="profession" required placeholder="Конструктор ракетно-космической техники">
+            </div>
+
+            <div class="form-group">
+                <label>Основные достижения *</label>
+                <textarea id="achievements" required rows="4" placeholder="Создатель советской ракетно-космической техники..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Краткая биография</label>
+                <textarea id="biography" rows="6" placeholder="Краткое описание жизни и карьеры..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Ссылка на фото (необязательно)</label>
+                <input type="url" id="photoUrl" placeholder="https://example.com/photo.jpg">
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <span>Отправить заявку</span>
+                <div class="btn-shine"></div>
+            </button>
+        </form>
+    </div>
+
+    <!-- Экран ученых -->
+    <div class="screen hidden" id="scientistsScreen">
+        <button class="back-btn" onclick="showScreen('mainScreen')">← Назад</button>
+        <h2>👨‍🔬 Великие ученые СССР</h2>
+        <div class="scientists-grid">
+            <div class="scientist-card">
+                <div class="scientist-avatar">🚀</div>
+                <h3>С.П. Королёв</h3>
+                <p>Конструктор космических кораблей</p>
+                <span class="year">1907-1966</span>
+            </div>
+            <div class="scientist-card">
+                <div class="scientist-avatar">⚛️</div>
+                <h3>И.В. Курчатов</h3>
+                <p>Физик-ядерщик</p>
+                <span class="year">1903-1960</span>
+            </div>
+            <div class="scientist-card">
+                <div class="scientist-avatar">🔬</div>
+                <h3>Д.И. Менделеев</h3>
+                <p>Химик</p>
+                <span class="year">1834-1907</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран выставок -->
     <div class="screen hidden" id="exhibitionsScreen">
-        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <button class="back-btn" onclick="showScreen('mainScreen')">← Назад</button>
         <h2>🎨 Выставки</h2>
-        <div class="content">
-            <div class="exhibition-card">
-                <h3>Россия делает сама</h3>
-                <p>История российских изобретений</p>
-                <span class="badge">Открыто</span>
+        <div class="exhibitions-list">
+            <div class="exhibition-item">
+                <h3>Космическая эра</h3>
+                <p>История освоения космоса</p>
+                <span class="badge">Открыта</span>
             </div>
-            <div class="exhibition-card">
-                <h3>Космос</h3>
-                <p>Освоение космического пространства</p>
-                <span class="badge">Открыто</span>
-            </div>
-            <div class="exhibition-card">
-                <h3>Робототехника</h3>
-                <p>Будущее уже здесь</p>
-                <span class="badge upcoming">Скоро</span>
+            <div class="exhibition-item">
+                <h3>Атомный проект</h3>
+                <p>Создание ядерного щита</p>
+                <span class="badge">Открыта</span>
             </div>
         </div>
     </div>
 
-    <div class="screen hidden" id="ticketsScreen">
-        <button class="back-btn" onclick="goBack()">← Назад</button>
-        <h2>🎫 Билеты</h2>
-        <div class="content">
-            <div class="ticket-card">
-                <h3>Взрослый</h3>
-                <p class="price">500 ₽</p>
-                <button class="buy-btn" onclick="buyTicket('adult')">Купить</button>
+    <!-- Экран входа админа -->
+    <div class="screen hidden" id="adminLoginScreen">
+        <button class="back-btn" onclick="showScreen('mainScreen')">← Назад</button>
+        <h2>🔐 Вход для администратора</h2>
+        
+        <form id="adminLoginForm" class="form-container admin-form">
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" id="adminLogin" required placeholder="admin">
             </div>
-            <div class="ticket-card">
-                <h3>Детский</h3>
-                <p class="price">250 ₽</p>
-                <button class="buy-btn" onclick="buyTicket('child')">Купить</button>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="adminPassword" required placeholder="••••••••">
             </div>
-            <div class="ticket-card">
-                <h3>Семейный</h3>
-                <p class="price">1200 ₽</p>
-                <button class="buy-btn" onclick="buyTicket('family')">Купить</button>
+            <button type="submit" class="submit-btn admin-btn">
+                <span>Войти</span>
+            </button>
+        </form>
+        <p class="hint">💡 Дефолтный логин: admin, пароль: polytech2025</p>
+    </div>
+
+    <!-- Админ-панель -->
+    <div class="screen hidden" id="adminScreen">
+        <div class="admin-header">
+            <h2>⚙️ Администрирование</h2>
+            <button class="logout-btn" onclick="adminLogout()">Выйти</button>
+        </div>
+        
+        <div class="admin-menu">
+            <div class="admin-card" onclick="showScreen('formsReviewScreen')">
+                <div class="card-icon">📋</div>
+                <h3>Заявки на модерацию</h3>
+                <p class="pending-count" id="pendingCount">0 новых</p>
+            </div>
+            <div class="admin-card">
+                <div class="card-icon">📊</div>
+                <h3>Статистика</h3>
+                <p>Всего анкет: <span id="totalForms">0</span></p>
             </div>
         </div>
     </div>
 
-    <div class="screen hidden" id="guideScreen">
-        <button class="back-btn" onclick="goBack()">← Назад</button>
-        <h2>📱 Интерактивный гид</h2>
-        <div class="content">
-            <p class="guide-text">Наведите камеру на QR-код рядом с экспонатом</p>
-            <button class="scan-btn" onclick="scanQR()">📷 Сканировать QR-код</button>
-            <div class="guide-features">
-                <div class="feature">✓ Аудиогид</div>
-                <div class="feature">✓ 3D-модели</div>
-                <div class="feature">✓ AR-режим</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="screen hidden" id="aboutScreen">
-        <button class="back-btn" onclick="goBack()">← Назад</button>
-        <h2>ℹ️ О музее</h2>
-        <div class="content">
-            <p class="about-text">
-                Политехнический музей — один из крупнейших научно-технических музеев мира.
-                Основан в 1872 году в Москве.
-            </p>
-            <div class="info-block">
-                <h3>📍 Адрес</h3>
-                <p>Новая площадь, 3/4, Москва</p>
-            </div>
-            <div class="info-block">
-                <h3>🕐 Режим работы</h3>
-                <p>Вт-Вс: 10:00 - 20:00<br>Пн: выходной</p>
-            </div>
-            <div class="info-block">
-                <h3>📞 Контакты</h3>
-                <p>+7 (495) 780-60-27</p>
-            </div>
-        </div>
+    <!-- Экран модерации заявок -->
+    <div class="screen hidden" id="formsReviewScreen">
+        <button class="back-btn" onclick="showScreen('adminScreen')">← Назад</button>
+        <h2>📋 Заявки на проверку</h2>
+        <div id="formsList" class="forms-list"></div>
     </div>
 
     <script src="script.js"></script>
