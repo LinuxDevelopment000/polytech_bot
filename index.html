@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Политехнический музей</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="mainScreen">
+        <!-- Заголовок -->
+        <header class="header">
+            <div class="logo">🏛</div>
+            <h1 class="title">Политехнический музей</h1>
+            <p class="subtitle">Откройте мир науки и технологий</p>
+        </header>
+
+        <!-- Главное меню -->
+        <div class="menu">
+            <div class="menu-card" id="exhibitionsBtn">
+                <div class="card-icon">🎨</div>
+                <h3>Выставки</h3>
+                <p>Актуальные экспозиции</p>
+            </div>
+
+            <div class="menu-card" id="ticketsBtn">
+                <div class="card-icon">🎫</div>
+                <h3>Билеты</h3>
+                <p>Купить онлайн</p>
+            </div>
+
+            <div class="menu-card" id="guideBtn">
+                <div class="card-icon">📱</div>
+                <h3>Гид</h3>
+                <p>Интерактивный тур</p>
+            </div>
+
+            <div class="menu-card" id="aboutBtn">
+                <div class="card-icon">ℹ️</div>
+                <h3>О музее</h3>
+                <p>История и контакты</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экраны разделов -->
+    <div class="screen hidden" id="exhibitionsScreen">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>🎨 Выставки</h2>
+        <div class="content">
+            <div class="exhibition-card">
+                <h3>Россия делает сама</h3>
+                <p>История российских изобретений</p>
+                <span class="badge">Открыто</span>
+            </div>
+            <div class="exhibition-card">
+                <h3>Космос</h3>
+                <p>Освоение космического пространства</p>
+                <span class="badge">Открыто</span>
+            </div>
+            <div class="exhibition-card">
+                <h3>Робототехника</h3>
+                <p>Будущее уже здесь</p>
+                <span class="badge upcoming">Скоро</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen hidden" id="ticketsScreen">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>🎫 Билеты</h2>
+        <div class="content">
+            <div class="ticket-card">
+                <h3>Взрослый</h3>
+                <p class="price">500 ₽</p>
+                <button class="buy-btn" onclick="buyTicket('adult')">Купить</button>
+            </div>
+            <div class="ticket-card">
+                <h3>Детский</h3>
+                <p class="price">250 ₽</p>
+                <button class="buy-btn" onclick="buyTicket('child')">Купить</button>
+            </div>
+            <div class="ticket-card">
+                <h3>Семейный</h3>
+                <p class="price">1200 ₽</p>
+                <button class="buy-btn" onclick="buyTicket('family')">Купить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen hidden" id="guideScreen">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>📱 Интерактивный гид</h2>
+        <div class="content">
+            <p class="guide-text">Наведите камеру на QR-код рядом с экспонатом</p>
+            <button class="scan-btn" onclick="scanQR()">📷 Сканировать QR-код</button>
+            <div class="guide-features">
+                <div class="feature">✓ Аудиогид</div>
+                <div class="feature">✓ 3D-модели</div>
+                <div class="feature">✓ AR-режим</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen hidden" id="aboutScreen">
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+        <h2>ℹ️ О музее</h2>
+        <div class="content">
+            <p class="about-text">
+                Политехнический музей — один из крупнейших научно-технических музеев мира.
+                Основан в 1872 году в Москве.
+            </p>
+            <div class="info-block">
+                <h3>📍 Адрес</h3>
+                <p>Новая площадь, 3/4, Москва</p>
+            </div>
+            <div class="info-block">
+                <h3>🕐 Режим работы</h3>
+                <p>Вт-Вс: 10:00 - 20:00<br>Пн: выходной</p>
+            </div>
+            <div class="info-block">
+                <h3>📞 Контакты</h3>
+                <p>+7 (495) 780-60-27</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
